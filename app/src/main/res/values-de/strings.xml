@@ -51,6 +51,7 @@
     <string name="help_steps_trigger_bubble">Aktiviere unten „Schwebende Bubble anzeigen“ und tippe dann in einer beliebigen App auf die Bubble. Wenn sie stört, ziehe sie zur Seite; halte sie gedrückt, um diese App zu öffnen. Erfordert Schritt\u00A02.</string>
     <string name="shortcut_capture">Screenshot</string>
     <string name="shortcut_capture_long">Screenshot erstellen</string>
+    <string name="shortcut_replaced">Diese Verknüpfung wurde ersetzt. Öffne Circle to Share und füge „Screenshot“ dann neu hinzu.</string>
     <string name="btn_add_tile">Kachel hinzufügen</string>
     <string name="tile_already_added">Die Kachel ist schon in deinen Schnelleinstellungen.</string>
     <string name="tile_add_failed">Die Kachel konnte nicht direkt hinzugefügt werden. Füge sie stattdessen über „Bearbeiten“ in den Schnelleinstellungen hinzu.</string>

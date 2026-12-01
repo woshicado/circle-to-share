@@ -43,6 +43,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.materialswitch.MaterialSwitch
 import com.google.android.material.slider.Slider
 import eu.woshicado.circletoshare.assist.AssistInteractionService
+import eu.woshicado.circletoshare.capture.CaptureShortcut
 import eu.woshicado.circletoshare.capture.ScreenshotAccessibilityService
 import eu.woshicado.circletoshare.share.ShareHelper
 import eu.woshicado.circletoshare.tile.CaptureTileService
@@ -567,6 +568,9 @@ class MainActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         updateStatus()
+        // (Its labels follow the language, which may just have been picked;
+        // and here Android doesn't limit how often it is published.)
+        CaptureShortcut.publish(this)
     }
 
     override fun onTopResumedActivityChanged(isTopResumedActivity: Boolean) {

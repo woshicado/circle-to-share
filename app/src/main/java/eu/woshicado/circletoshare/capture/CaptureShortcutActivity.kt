@@ -14,6 +14,9 @@ import eu.woshicado.circletoshare.R
  * they read: the shortcut's intent, name and icon in the result (not
  * ShortcutManager's pin request, which is for launchers — those have the
  * app shortcut). Shows nothing; hands back the shortcut and is gone.
+ *
+ * Automation apps also list it among the activities to start. Started like
+ * that, with no one waiting for a shortcut, it does what the shortcut would.
  */
 class CaptureShortcutActivity : Activity() {
 
@@ -22,6 +25,13 @@ class CaptureShortcutActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // (No calling activity: not started for a result.)
+        if (callingActivity == null) startActivity(CaptureTriggerActivity.intent(this)) else handBackShortcut()
+        // (Theme.NoDisplay: finished before it resumes, or it throws.)
+        finish()
+    }
+
+    private fun handBackShortcut() {
         @Suppress("DEPRECATION")
         setResult(
             RESULT_OK,
@@ -33,7 +43,5 @@ class CaptureShortcutActivity : Activity() {
                     Intent.ShortcutIconResource.fromContext(this, R.mipmap.ic_launcher)
                 )
         )
-        // (Theme.NoDisplay: finished before it resumes, or it throws.)
-        finish()
     }
 }

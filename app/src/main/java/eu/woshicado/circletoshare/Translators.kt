@@ -1,6 +1,5 @@
 package eu.woshicado.circletoshare
 
-import android.content.Context
 import android.icu.text.ListFormatter
 import java.util.Locale
 
@@ -30,11 +29,9 @@ internal val translators = listOf(
 internal val Translator.url: String?
     get() = github?.let { "https://github.com/$it" }
 
-/** Their languages, named in the language [context] is in: "English and
+/** Their languages, named in [locale] (see [Language.shown]): "English and
  *  German". */
-internal fun Translator.languageNames(context: Context): String {
-    val locale = context.resources.configuration.locales[0]
-    return ListFormatter.getInstance(locale).format(languages.map { tag ->
+internal fun Translator.languageNames(locale: Locale): String =
+    ListFormatter.getInstance(locale).format(languages.map { tag ->
         Locale.forLanguageTag(tag).getDisplayName(locale).replaceFirstChar { it.titlecase(locale) }
     })
-}

@@ -21,12 +21,12 @@ Or grab the APK from the [latest release](https://github.com/woshicado/circle-to
   <tr>
     <td align="center" valign="top" width="33%"><img src=".github/demo/circle.webp" width="240" alt="Circle to crop" /><br /><b>Circle to crop</b><br /><sub>Invoke the app, draw, and adjust.</sub></td>
     <td align="center" valign="top" width="33%"><img src=".github/demo/share.webp" width="240" alt="Share" /><br /><b>Share</b><br /><sub>Share without saving.</sub></td>
-    <td align="center" valign="top" width="33%"><img src=".github/demo/copy_text.webp" width="240" alt="Copy text" /><br /><b>Copy text</b><br /><sub>Copy the selection's text.</i></sub></td>
+    <td align="center" valign="top" width="33%"><img src=".github/demo/copy_text.webp" width="240" alt="Copy text" /><br /><b>Copy text</b><br /><sub>Copy the selection's text.</sub></td>
   </tr>
   <tr>
     <td align="center" valign="top" width="33%"><img src=".github/demo/qr.webp" width="240" alt="QR codes" /><br /><b>QR codes</b><br /><sub>Follow or copy on-screen QR codes.</sub></td>
     <td align="center" valign="top" width="33%"><img src=".github/demo/scrollshot.webp" width="240" alt="Scrollshot" /><br /><b>Scrollshot</b><br /><sub>Automatically scroll for long shots.</sub></td>
-    <td align="center" valign="top" width="33%"><img src=".github/demo/sideways.webp" width="240" alt="Sideways scrollshot" /><br /><b>Sideways scrollshot</b><br /><sub>Auto-discovered sideway scrollshots.</sub></td>
+    <td align="center" valign="top" width="33%"><img src=".github/demo/sideways.webp" width="240" alt="Sideways scrollshot" /><br /><b>Sideways scrollshot</b><br /><sub>Auto-discovered sideways scrollshots.</sub></td>
   </tr>
 </table>
 
@@ -48,7 +48,7 @@ Use any of these (anything not assistant-powered will need the accessibility fal
 - **Swipe up from a bottom corner** — another way to invoke the digital assistant, if enabled in your system settings.
 - **Quick Settings tile** — add it with the **Add Quick Settings tile** button in the app (Android 13+), or by hand: pull down the shade → edit (pencil) → drag the *Circle to Share* tile in. Tapping it collapses the shade and captures what was behind it.
 - **Floating bubble** — an optional, always-on-screen draggable button (toggle in the app). Tap it to capture from any app; long-press to open the app.
-- **App shortcut** — long-press the app icon → *Capture*, or pin it to the home screen.
+- **App shortcut** — long-press the app icon → *Capture*. This allows gesture apps to start the shortcut from any app.
 - **Automation apps** (Tasker, MacroDroid, …) — pick the *Capture the screen* shortcut, or start an activity with the action `eu.woshicado.circletoshare.CAPTURE`.
 - _Or any other way that starts your digital assistant_
 

@@ -1,0 +1,4 @@
+* Add Arabic translations
+* Credit translators in-app
+* Make app shortcut dynamic to not reset back to home screen
+  (existing users might have to setup their shortcut again)

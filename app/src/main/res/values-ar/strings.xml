@@ -51,6 +51,7 @@
     <string name="help_steps_trigger_bubble">فعّل «إظهار زر الالتقاط العائم» أدناه، ثم انقر على الفقاعة من أي تطبيق. اسحبها بعيدًا عن طريقك، أو اضغط عليها مطولًا لفتح هذا التطبيق. يتطلب ذلك تفعيل الخطوة ٢.</string>
     <string name="shortcut_capture">التقاط</string>
     <string name="shortcut_capture_long">التقاط لقطة شاشة</string>
+    <string name="shortcut_replaced">تم استبدال هذا الاختصار. افتح «Circle to Share»، ثم أضف «التقاط» مجددًا.</string>
     <string name="btn_add_tile">إضافة مربّع الإعدادات السريعة</string>
     <string name="tile_already_added">مربّع الإعدادات السريعة موجودة بالفعل.</string>
     <string name="tile_add_failed">تعذّر فتح نافذة إضافة العنصر. أضفها من شاشة تعديل لوحة الإعدادات بدلًا من ذلك.</string>
@@ -201,6 +202,7 @@
     <string name="licenses_app_title">ترخيص «Circle to Share»</string>
     <string name="licenses_note">«Circle to Share» برنامج حر: يمكنك مشاركته وتعديله بموجب الإصدار ٣ من رخصة جنو العمومية أو أي إصدار أحدث. يُقدَّم دون أي ضمان. وقد بُني باستخدام المكوّنات أدناه، وفقًا للتراخيص الخاصة بها.</string>
     <string name="btn_source_code">الشفرة المصدرية</string>
+    <string name="translations_title">الترجمات</string>
     <string name="licenses_text">نص الترخيص</string>
     <string name="licenses_read">قراءة الترخيص</string>
     <string name="licenses_mpl_note">الشيفرة المصدرية لـ Eigen: https://gitlab.com/libeigen/eigen</string>

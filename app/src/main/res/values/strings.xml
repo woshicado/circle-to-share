@@ -53,6 +53,8 @@
     <string name="tile_label" translatable="false">Circle to Share</string>
     <string name="shortcut_capture">Capture</string>
     <string name="shortcut_capture_long">Capture the screen</string>
+    <!-- Said by a launcher for a copy of the old shortcut, pinned before an update, that no longer works. Names shortcut_capture. -->
+    <string name="shortcut_replaced">This shortcut was replaced. Open Circle to Share, then add Capture again.</string>
     <string name="btn_add_tile">Add Quick Settings tile</string>
     <string name="tile_already_added">The tile is already in your Quick Settings.</string>
     <string name="tile_add_failed">Couldn\'t open the add-tile prompt. Add it from the shade\'s edit screen instead.</string>

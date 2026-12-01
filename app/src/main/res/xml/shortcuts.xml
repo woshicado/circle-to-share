@@ -1,16 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- On the launcher icon (long-press), to pin to the home screen, and for
-     automation apps that start app shortcuts: see CaptureTriggerActivity. -->
+<!-- The app shortcut up to 0.4.1, replaced by the one CaptureShortcut
+     publishes (see there for why). Disabled, it is gone from the launcher
+     icon; where someone has pinned it, it stays, greyed out, and says what
+     to do. (No intent: Android ignores a disabled one's, and logs an error.) -->
 <shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
     <shortcut
-        android:enabled="true"
+        android:enabled="false"
         android:icon="@mipmap/ic_launcher"
+        android:shortcutDisabledMessage="@string/shortcut_replaced"
         android:shortcutId="capture"
         android:shortcutLongLabel="@string/shortcut_capture_long"
-        android:shortcutShortLabel="@string/shortcut_capture">
-        <intent
-            android:action="eu.woshicado.circletoshare.CAPTURE"
-            android:targetClass="eu.woshicado.circletoshare.capture.CaptureTriggerActivity"
-            android:targetPackage="eu.woshicado.circletoshare" />
-    </shortcut>
+        android:shortcutShortLabel="@string/shortcut_capture" />
 </shortcuts>

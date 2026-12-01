@@ -7,9 +7,9 @@
       camera/mic/location. Screen capture is granted implicitly through the
       assistant/accessibility bindings, and sharing goes through a FileProvider.
 
-      Our only runtime receiver listens to protected system broadcasts
-      (screen on/off, user-present) via the framework directly, which needs no
-      permission. AndroidX injects a private signature "self-permission" for its
+      Our runtime receivers listen to broadcasts of the system's (screen
+      on/off, user-present, a change of language, ...) via the framework
+      directly, which needs no permission. AndroidX injects a private signature "self-permission" for its
       own dynamic receivers (which we don't use), so we strip it to keep the
       manifest at zero permissions.
     -->
@@ -56,13 +56,16 @@
         </activity>
 
         <!-- Makes a "Capture" shortcut for shortcut pickers (automation apps,
-             launchers): see CaptureShortcutActivity. -->
+             launchers): see CaptureShortcutActivity. (A task of its own, for
+             where it is started for itself: in the app's, the app would come
+             up and be captured.) -->
         <activity
             android:name=".capture.CaptureShortcutActivity"
             android:excludeFromRecents="true"
             android:exported="true"
             android:icon="@mipmap/ic_launcher"
             android:label="@string/shortcut_capture_long"
+            android:taskAffinity=""
             android:theme="@android:style/Theme.NoDisplay">
             <intent-filter>
                 <action android:name="android.intent.action.CREATE_SHORTCUT" />

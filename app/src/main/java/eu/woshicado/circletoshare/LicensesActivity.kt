@@ -164,10 +164,11 @@ class LicensesActivity : AppCompatActivity() {
         thanksHeader.readAsButton()
         thanksHeader.setOnClickListener { showTranslators(thanked.visibility != View.VISIBLE) }
         showTranslators(KEY_TRANSLATIONS in reopen)
+        val shown = Language.shown(this)
         translators.forEach { translator ->
             thanked.addView(inflater.inflate(R.layout.item_translator, thanked, false).apply {
                 findViewById<TextView>(R.id.translator_name).text = translator.name
-                findViewById<TextView>(R.id.translator_languages).text = translator.languageNames(context)
+                findViewById<TextView>(R.id.translator_languages).text = translator.languageNames(shown)
                 val url = translator.url
                 findViewById<View>(R.id.translator_link).visibility = if (url != null) View.VISIBLE else View.GONE
                 if (url != null) {

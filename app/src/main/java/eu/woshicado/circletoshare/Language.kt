@@ -29,6 +29,17 @@ object Language {
             .sortedWith { a, b -> collator.compare(name(a), name(b)) }
     }
 
+    /** The language the app's texts are in for [context]: the one Android
+     *  chose from the user's languages (its resources put it first), if the
+     *  app is in it; else English, which values/ is in. (Android chooses
+     *  among every language in the APK, the libraries' too: French, which
+     *  only they have, leaves the app's texts in English.) */
+    fun shown(context: Context): Locale {
+        val chosen = context.resources.configuration.locales[0]
+        return chosen.takeIf { options().any { tag -> tag != null && Locale.forLanguageTag(tag).language == it.language } }
+            ?: Locale.ENGLISH
+    }
+
     /** A language by its own name ("Deutsch"), as it is looked for. */
     fun name(tag: String): String =
         Locale.forLanguageTag(tag).let { it.getDisplayName(it).replaceFirstChar { c -> c.titlecase(it) } }
@@ -60,8 +71,11 @@ object Language {
 
     /** Reads again which languages Android keeps for the app and the system
      *  (from 13; before, the pref is read each time): where a crop tool is
-     *  built, so that a pick made meanwhile in Android's own settings, or a
-     *  new system language, shows in it. */
+     *  built or the app shortcut is named, so that a pick made meanwhile in
+     *  Android's own settings, or a new system language, shows in it. (Not
+     *  only on the main thread: one at a time, or an older reading could be
+     *  kept over a newer one.) */
+    @Synchronized
     fun refresh(context: Context) {
         if (Build.VERSION.SDK_INT < 33) return
         val locales = context.getSystemService(LocaleManager::class.java) ?: return
