@@ -109,8 +109,8 @@ internal val components = listOf(
 )
 
 /**
- * The open-source licenses page: the app's own license and source, then
- * each license its components are used under, with the components and the
+ * The open-source licenses page: the app's own license and source, who
+ * translated it ([translators]), then each license its components are used under, with the components and the
  * license's text (or, for one the app does not ship, a link to it).
  */
 class LicensesActivity : AppCompatActivity() {
@@ -148,6 +148,32 @@ class LicensesActivity : AppCompatActivity() {
         fun note(@StringRes textRes: Int) {
             groups.addView(inflater.inflate(R.layout.item_license_note, groups, false).apply {
                 (this as TextView).setText(textRes)
+            })
+        }
+
+        // Who translated the app (Translators.kt), before the components'
+        // long list: folded under its heading, as that list will grow too.
+        val thanked = findViewById<LinearLayout>(R.id.licenses_translators)
+        val thanksHeader = findViewById<View>(R.id.translations_header)
+        val thanksChevron = findViewById<View>(R.id.translations_chevron)
+        fun showTranslators(open: Boolean) {
+            thanked.visibility = if (open) View.VISIBLE else View.GONE
+            showExpanded(thanksHeader, thanksChevron, open)
+            if (open) opened.add(KEY_TRANSLATIONS) else opened.remove(KEY_TRANSLATIONS)
+        }
+        thanksHeader.readAsButton()
+        thanksHeader.setOnClickListener { showTranslators(thanked.visibility != View.VISIBLE) }
+        showTranslators(KEY_TRANSLATIONS in reopen)
+        translators.forEach { translator ->
+            thanked.addView(inflater.inflate(R.layout.item_translator, thanked, false).apply {
+                findViewById<TextView>(R.id.translator_name).text = translator.name
+                findViewById<TextView>(R.id.translator_languages).text = translator.languageNames(context)
+                val url = translator.url
+                findViewById<View>(R.id.translator_link).visibility = if (url != null) View.VISIBLE else View.GONE
+                if (url != null) {
+                    readAsButton()
+                    setOnClickListener { openUrl(url) }
+                }
             })
         }
         (components + storeComponents).groupBy { it.license }.forEach { (license, used) ->
@@ -251,6 +277,8 @@ class LicensesActivity : AppCompatActivity() {
 
     private companion object {
         const val STATE_OPENED = "opened"
+        // The translations section among the folds (see opened).
+        const val KEY_TRANSLATIONS = "translations"
         const val BUNDLED_NOTICES = "google_play_notices.json"
         // Between the texts of a notice that has several.
         const val NOTICES_APART = "\n\n* * *\n\n"

@@ -12,9 +12,11 @@ import androidx.annotation.StringRes
  * Hand a web page to whatever browser the user has. The app itself has no
  * internet permission and loads nothing: the link leaves as an intent.
  */
-internal fun Activity.openUrl(@StringRes urlRes: Int) {
+internal fun Activity.openUrl(@StringRes urlRes: Int) = openUrl(getString(urlRes))
+
+internal fun Activity.openUrl(url: String) {
     try {
-        startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(getString(urlRes))))
+        startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
     } catch (_: ActivityNotFoundException) {
         Toast.makeText(this, R.string.qr_open_failed, Toast.LENGTH_SHORT).show()
     }

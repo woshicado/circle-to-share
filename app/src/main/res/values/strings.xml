@@ -205,6 +205,7 @@
     <string name="licenses_app_title">Circle to Share: License</string>
     <string name="licenses_note">Circle to Share is free software: you can share and change it under the GNU General Public License, version 3 or later. It comes with no warranty. It is built with the components below, used under their own licenses.</string>
     <string name="btn_source_code">Source code</string>
+    <string name="translations_title">Translations</string>
     <string name="licenses_text">License text</string>
     <string name="licenses_read">Read the license</string>
     <string name="licenses_mpl_note">Eigen\'s source code: https://gitlab.com/libeigen/eigen</string>

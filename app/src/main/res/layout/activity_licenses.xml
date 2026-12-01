@@ -85,6 +85,41 @@
                 android:id="@+id/app_license_text"
                 layout="@layout/item_license_text" />
 
+            <!-- Who translated the app (see Translators.kt): a rule and
+                 the heading, as a license's section has them
+                 (item_license_group.xml), here the button that opens the
+                 section, folded from the start; under it a row each
+                 (item_translator.xml). -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="24dp"
+                android:background="?android:attr/listDivider" />
+
+            <LinearLayout
+                android:id="@+id/translations_header"
+                style="@style/Widget.CircleToShare.SectionHeader">
+
+                <TextView
+                    style="@style/Widget.CircleToShare.SectionHeading"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:drawableStart="@drawable/ic_section_translations"
+                    android:text="@string/translations_title" />
+
+                <ImageView
+                    android:id="@+id/translations_chevron"
+                    style="@style/Widget.CircleToShare.SectionChevron" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/licenses_translators"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone" />
+
             <!-- Each license the components are used under: a rule, its
                  heading, its components (item_license.xml), and its text
                  (item_license_text.xml) or a link to it. -->

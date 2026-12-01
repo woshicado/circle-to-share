@@ -197,6 +197,7 @@
     <string name="licenses_app_title">Circle to Share: Lizenz</string>
     <string name="licenses_note">Circle to Share ist freie Software (free open-source software): Du darfst sie unter der GNU General Public License, Version 3 oder neuer, weitergeben und verändern. Sie wird ohne jede Gewährleistung bereitgestellt. Sie nutzt die folgenden Komponenten, jeweils unter deren eigener Lizenz.</string>
     <string name="btn_source_code">Quellcode</string>
+    <string name="translations_title">Übersetzungen</string>
     <string name="licenses_text">Lizenztext</string>
     <string name="licenses_read">Lizenz lesen</string>
     <string name="licenses_mpl_note">Quellcode von Eigen: https://gitlab.com/libeigen/eigen</string>
