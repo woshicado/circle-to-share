@@ -17,12 +17,18 @@ Grab the screen from anywhere, crop it, share it — without saving anything to 
 
 Or grab the APK from the [latest release](https://github.com/woshicado/circle-to-share/releases/latest).
 
-<p>
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="24%" alt="Circle what you want" />
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" width="24%" alt="Adjust, then share, copy or save" />
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" width="24%" alt="QR codes are spotted for you" />
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/5.png" width="24%" alt="Make it work your way" />
-</p>
+<table>
+  <tr>
+    <td align="center" valign="top" width="33%"><img src=".github/demo/circle.webp" width="240" alt="Circle to crop" /><br /><b>Circle to crop</b><br /><sub>Invoke the app, draw, and adjust.</sub></td>
+    <td align="center" valign="top" width="33%"><img src=".github/demo/share.webp" width="240" alt="Share" /><br /><b>Share</b><br /><sub>Share without saving.</sub></td>
+    <td align="center" valign="top" width="33%"><img src=".github/demo/copy_text.webp" width="240" alt="Copy text" /><br /><b>Copy text</b><br /><sub>Copy the selection's text.</i></sub></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="33%"><img src=".github/demo/qr.webp" width="240" alt="QR codes" /><br /><b>QR codes</b><br /><sub>Follow or copy on-screen QR codes.</sub></td>
+    <td align="center" valign="top" width="33%"><img src=".github/demo/scrollshot.webp" width="240" alt="Scrollshot" /><br /><b>Scrollshot</b><br /><sub>Automatically scroll for long shots.</sub></td>
+    <td align="center" valign="top" width="33%"><img src=".github/demo/sideways.webp" width="240" alt="Sideways scrollshot" /><br /><b>Sideways scrollshot</b><br /><sub>Auto-discovered sideway scrollshots.</sub></td>
+  </tr>
+</table>
 
 Trigger it → the screen freezes → circle what you want → **Share**, **Copy** or **Save**.
 A shared or copied crop lives only in the app's private cache (auto-cleaned after an hour);
@@ -45,6 +51,15 @@ Use any of these (anything not assistant-powered will need the accessibility fal
 - **App shortcut** — long-press the app icon → *Capture*, or pin it to the home screen.
 - **Automation apps** (Tasker, MacroDroid, …) — pick the *Capture the screen* shortcut, or start an activity with the action `eu.woshicado.circletoshare.CAPTURE`.
 - _Or any other way that starts your digital assistant_
+
+<table>
+  <tr>
+    <td align="center" valign="top" width="25%"><img src="app/src/main/res/raw/help_trigger_power.webp" width="180" alt="Power button (assistant)" /><br /><sub>Power button (assistant)</sub></td>
+    <td align="center" valign="top" width="25%"><img src="app/src/main/res/raw/help_trigger_corner.webp" width="180" alt="Corner Swipe (assistant)" /><br /><sub>Corner Swipe (assistant)</sub></td>
+    <td align="center" valign="top" width="25%"><img src="app/src/main/res/raw/help_trigger_tile.webp" width="180" alt="Quick Settings tile" /><br /><sub>Quick Settings tile</sub></td>
+    <td align="center" valign="top" width="25%"><img src="app/src/main/res/raw/help_trigger_bubble.webp" width="180" alt="Floating button" /><br /><sub>Floating button</sub></td>
+  </tr>
+</table>
 
 ## How it works
 
@@ -116,7 +131,7 @@ _Requires Android 11 or newer._
 ## Notes
 
 - Apps that set `FLAG_SECURE` (banking, DRM video) can't be captured.
-- Tapping outside the selection clears it; with no selection, **Share full** sends the entire screen.
+- Tapping outside the selection clears it; with no selection, **Share** and **Save** use the entire screen.
 - "Copy" puts the image on the clipboard (paste into messengers via Gboard etc.).
 - Shortcuts in the overlay: **double-tap inside** the box shares, **long-press inside** copies, **double-tap on empty space** (nothing selected) exits. The top hint becomes tappable when your previous crop fits the new capture — tap it to restore that exact box.
 - The accessibility service does nothing until you have agreed to the in-app disclosure — switching it on in Settings alone is not enough. Updating from a version before 0.3.0 with the service already on, the app asks the next time you open it; **No thanks** switches the service off.
