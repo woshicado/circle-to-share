@@ -7,9 +7,10 @@ import android.content.Intent
  * Opens the crop tool for other apps: automation apps (Tasker's and
  * MacroDroid's "Send Intent" to an activity, action [ACTION]) and the
  * shortcuts: the app shortcut on the launcher icon, and the one made through
- * CaptureShortcutActivity. Exported, as ScreenshotTile's trigger is:
- * whoever starts it only gets the tool shown to the person at the phone,
- * never the picture.
+ * CaptureShortcutActivity. [CaptureReceiver] answers the same [ACTION] as a
+ * broadcast without starting an activity. Exported, as ScreenshotTile's
+ * trigger is: whoever starts it only gets the tool shown to the person at the
+ * phone, never the picture.
  */
 class CaptureTriggerActivity : CaptureStarterActivity() {
 

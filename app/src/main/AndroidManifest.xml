@@ -85,6 +85,17 @@
             </intent-filter>
         </activity>
 
+        <!-- The same for automation apps that send a broadcast, starting no
+             activity: see CaptureReceiver. -->
+        <receiver
+            android:name=".capture.CaptureReceiver"
+            android:exported="true"
+            tools:ignore="ExportedReceiver">
+            <intent-filter>
+                <action android:name="eu.woshicado.circletoshare.CAPTURE" />
+            </intent-filter>
+        </receiver>
+
         <!-- Accessibility disclosure and consent, shown by MainActivity. -->
         <activity
             android:name=".DisclosureActivity"
